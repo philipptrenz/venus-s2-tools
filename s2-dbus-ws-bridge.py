@@ -57,7 +57,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dbus", choices=("system", "session"), default="system", help="Which D-Bus to use.")
     parser.add_argument("--auth", choices=("external", "anonymous"), default="external", help="Which D-Bus auth method to use.")
-    parser.add_argument("--port", type=int, default=8765, help="KeepAlive interval in seconds.")
+    parser.add_argument("--port", type=int, default=8765, help="WebSocket port.")
     return parser
 
 async def main():
@@ -80,7 +80,7 @@ async def main():
     dbus_server._on_s2_message = onMessageFromDbus
     await dbus_server.set_ready()
 
-    ws_server = await websockets.serve(handler, None, 8765)
+    ws_server = await websockets.serve(handler, None, args.port)
     print(f"WebSocket server running on ws://localhost:{args.port}")
     await asyncio.gather(ws_server.wait_closed(), bus.wait_for_disconnect())
 
