@@ -117,6 +117,10 @@ async def handler(websocket):
         if current_client is websocket:
             current_client = None
             dbus_server.service.rm_connected(False)
+            if dbus_server.is_connected:  # else the CEM would keep the RM's last state and claim
+                print("RM left: ending the CEM's session")
+                dbus_server._send_disconnect("RM disconnected")
+                await dbus_server._destroy_connection("RM disconnected")
 
 async def onMessageFromDbus(message):
     print(f"dbus -> websocket: {message}")
