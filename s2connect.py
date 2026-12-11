@@ -134,6 +134,7 @@ class Bridge:
     async def run(self, ws, node_id):
         self.ws, self.node_id, self.handshake_id = ws, node_id, None
         first = True
+        self.item.service.rm_connected(True)
         try:
             async for msg in ws:
                 if msg.type != aiohttp.WSMsgType.TEXT:
@@ -145,6 +146,7 @@ class Bridge:
                 first = False
                 self.to_dbus("websocket", msg.data)
         finally:
+            self.item.service.rm_connected(False)
             if self.ws is ws:  # else the CEM has left already
                 self.ws = None
                 if self.item.is_connected:

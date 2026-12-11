@@ -93,7 +93,7 @@ Bridge between Victron S2 over D-Bus and S2 over WebSocket.
 
 ### What it does
 
-- Create a D-Bus service with the `/S2/0/Rm` path
+- Create a D-Bus device service with the `/S2/0/Rm` path, for a CEM on the GX, such as Opportunity Loads, to control the RM
 - Create a WebSocket server
 - Forward messages between the D-Bus service and a WebSocket connection
 - Log all messages with their direction
@@ -111,7 +111,14 @@ Optional arguments:
 --dbus session|system
 --auth anonymous|external
 --port 1234
+--type acload|heatpump|evcharger|s2bridge
 ```
+
+The service is `com.victronenergy.<type>.s2bridge_<port>`, by default an `acload`.
+With `--type s2bridge` it is `com.victronenergy.s2bridge.port_<port>`, a type that the CEMs on a GX don't know and leave alone.
+`/DeviceInstance` comes from localsettings, read at start; on a bus without localsettings it is 50.
+`/Connected` is 1 while an RM is connected. The RM's name, product, serial number and firmware version are those in the `ResourceManagerDetails` it sends to the CEM, and `/Ac/Power` and `/Ac/L<n>/Power` follow its `PowerMeasurement`s, so they stay empty until a CEM is connected.
+`/Position` isn't set; Opportunity Loads then takes the load as on AC-in, and leaves it alone while the inverter runs inverter-only.
 
 ### S2 Connect
 
