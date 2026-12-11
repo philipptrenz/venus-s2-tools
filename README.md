@@ -100,6 +100,8 @@ Bridge between Victron S2 over D-Bus and S2 over WebSocket.
 
 ### Run
 
+Clone this repo with `--recurse-submodules`: the bridge takes aiovelib from `ext`.
+
 ```bash
 python3 s2-dbus-ws-bridge.py
 ```
@@ -153,14 +155,9 @@ s2connect> unpair <node id>
 
 Commands can also be piped in. Started in the background, the bridge has no prompt.
 
-Requirements, besides those of the bridge:
-
-- `aiohttp` 3.9 or newer, and the `openssl` command
-- s2_cem_lib, commit c12c857: clone it and add it to `PYTHONPATH`; its package needs Python 3.13, from a clone it runs on 3.12
-
-Tested on a GX with Venus OS v3.90-beta15. It has aiohttp, dbus-fast, s2python, websockets and openssl.
-Copy this repo, `aiovelib` from [aiovelib](https://github.com/victronenergy/aiovelib),
-and `s2_cem_lib` into one folder in `/data`, and run the bridge from there:
+Besides s2_cem_lib, a submodule in `ext`, it needs `aiohttp` 3.9 or newer and the `openssl` command.
+Tested on a GX with Venus OS v3.90-beta15, which has both.
+Copy this repo, cloned with `--recurse-submodules`, into `/data`, and run the bridge from there:
 
 ```bash
 python3 s2-dbus-ws-bridge.py --s2connect

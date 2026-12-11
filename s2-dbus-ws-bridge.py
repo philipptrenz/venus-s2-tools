@@ -4,6 +4,9 @@ import sys
 import os
 import asyncio
 import websockets
+
+for lib in ('aiovelib', 'resflex-open-s2-hems-connector'):
+    sys.path.insert(1, os.path.join(os.path.dirname(__file__), 'ext', lib))
 from aiovelib.service import Service
 from aiovelib.s2 import S2ServerItem
 
